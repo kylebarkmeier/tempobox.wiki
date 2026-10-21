@@ -9,6 +9,10 @@ TempoBox works as a media source on Android Auto car screens.
 - **Resuming**: the car's play button resumes your persisted queue, repeat mode included, even if the app hasn't been opened since the phone rebooted. (This honors the "Restore queue on restart" setting.)
 - Metadata, album art and transport controls on the car display come from the same media session the lockscreen uses.
 
+## Voice and search
+
+The search icon on the car display searches your library (playlists, artists, albums, genres, track titles), and "Hey Google, play ... on TempoBox" works from the car too. Phrases, matching behavior and troubleshooting are on [[Voice-Commands]].
+
 ## Calls
 
 Answering a call on the head unit can make some car stereos send a "play" command mid-call. TempoBox refuses to restart music during a call and resumes normally when the call ends. See [[Playback-and-Queue]].

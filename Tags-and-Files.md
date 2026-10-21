@@ -36,7 +36,9 @@ There is also **Reset library** (Settings > Library, double-confirmed): it empti
 
 ## Album artwork
 
-Album art is read from the image embedded in each file's tag. The same embedded art feeds the app, the lockscreen, the notification, the widget and Bluetooth displays. TempoBox does not currently write artwork into files, and it does not fetch album art from the internet.
+Album art is read from the image embedded in each file's tag. The same embedded art feeds the app, the lockscreen, the notification, the widget and Bluetooth displays. TempoBox does not fetch album art from the internet.
+
+To set or replace the embedded art: open **Edit ID3 tags** on a track, an album, or a selection, and tap **Choose image** in the Artwork row. The system photo picker opens (no extra permission needed), and the picked image is written into every selected file right away, independent of the dialog's Save button. Images over 10 MB are refused to keep files small. Writing into files in arbitrary folders needs All files access, the same as tag editing; failures are reported per file.
 
 A "Set art as wallpaper" action can be bound to a Now Playing corner button: it sets the current track's embedded art as the device wallpaper.
 

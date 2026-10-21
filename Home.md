@@ -16,6 +16,7 @@ MP3, FLAC, OGG (Vorbis and Opus, including `.oga` and `.opus` files), and ALAC (
 - [[Getting-Started]]: install, permissions, adding your music folders, the first scan.
 - [[Library]]: the six browse tabs, sorting, search, fast scrolling, swipe gestures, ratings and play counts.
 - [[Playback-and-Queue]]: Now Playing, shuffle flavors, repeat, the queue, the audio output picker, phone-call behavior.
+- [[Voice-Commands]]: "Hey Google, play ... on TempoBox", Android Auto voice search, setup and troubleshooting.
 - [[Playlists]]: M3U import, creating playlists, auto (smart) playlists and their rules, export behavior.
 - [[Tags-and-Files]]: in-app tag editing, removing vs deleting files, artwork and Discogs artist images.
 - [[Android-Auto]]: browsing and playing from the car screen, and the extra setup a sideloaded build needs.

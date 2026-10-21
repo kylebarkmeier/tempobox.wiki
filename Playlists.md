@@ -28,5 +28,6 @@ A smart playlist stores a rule, not a track list, and always reflects the curren
 
 ## Deleting a playlist
 
+- **Remove a single entry**: inside a static playlist, open a track row's 3-dot menu and pick **Remove from playlist**. If the same track appears more than once, entries are removed one copy at a time. Auto (smart) playlists have no such entry, since their content comes from the rule.
 - **Remove from library**: drops it from TempoBox but keeps the playlist file on disk, whichever extension it has (a future scan would re-import it).
 - **Delete permanently**: removes the file too.
