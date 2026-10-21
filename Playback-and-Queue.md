@@ -48,6 +48,8 @@ The queue, current position and repeat mode survive app restarts and reboots ("R
 
 The speaker icon in Now Playing opens an "Audio output" dialog listing the connected outputs (Bluetooth, wired, USB) plus **Automatic**. Pick a device to route playback there; Automatic hands the choice back to the system. The choice lasts for the session, and a device that disconnects falls back to Automatic.
 
+Below the phone's own outputs, an **On the network** section lists DLNA/UPnP renderers (smart speakers, AVRs, TVs) found on your Wi-Fi; see [[Network-Play]].
+
 ## Headphones, calls and other apps
 
 - Playback pauses when headphones unplug (no accidental music over the loudspeaker).
