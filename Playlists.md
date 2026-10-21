@@ -28,5 +28,5 @@ A smart playlist stores a rule, not a track list, and always reflects the curren
 
 ## Deleting a playlist
 
-- **Remove from library**: drops it from TempoBox but keeps the `.m3u8` file on disk (a future scan would re-import it).
+- **Remove from library**: drops it from TempoBox but keeps the playlist file on disk, whichever extension it has (a future scan would re-import it).
 - **Delete permanently**: removes the file too.

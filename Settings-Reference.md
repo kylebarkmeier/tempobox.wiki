@@ -1,6 +1,6 @@
 # Settings reference
 
-Settings opens from the navigation drawer. Eight sections; every setting listed below with its default.
+Settings opens from the navigation drawer. Eight sections; defaults are given where a setting has one (pickers like library locations and theme colors have none).
 
 ## Library
 

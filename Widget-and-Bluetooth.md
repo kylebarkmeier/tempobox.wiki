@@ -20,7 +20,7 @@ Settings > Bluetooth & buttons > "Headset button remapping": each of the four me
 
 ### Volume triple-tap gestures (screen off)
 
-Settings > Bluetooth & buttons > "Volume button gestures": triple-press a volume key while the screen is off to trigger an action: Next track, Previous track, Play / pause, or Stop (per direction; default: nothing). The volume level the three taps changed is restored automatically.
+Settings > Bluetooth & buttons > "Volume button gestures (screen off)" > "Triple-tap volume up" or "Triple-tap volume down": triple-press the matching volume key while the screen is off to trigger an action: Next track, Previous track, Play / pause, or Stop (per direction; default: nothing). The volume level the three taps changed is restored automatically.
 
 Limitations:
 

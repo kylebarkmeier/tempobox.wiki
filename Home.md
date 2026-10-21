@@ -25,6 +25,6 @@ MP3, FLAC, OGG (Vorbis and Opus, including `.oga` and `.opus` files), and ALAC (
 
 ## A few things TempoBox deliberately does not do
 
-- It holds no accounts or credentials. Scrobbling is handed to a scrobbler app you install (the Last.fm app, Pano Scrobbler, Simple Scrobbler, and others); see [[Widget-and-Bluetooth]] and [[Settings-Reference]].
+- It ships with no service credentials and manages no accounts. Scrobbling is handed to a scrobbler app you install (the Last.fm app, Pano Scrobbler, Simple Scrobbler, and others), and the only credential it can store is the optional Discogs token you supply yourself for artist images; see [[Widget-and-Bluetooth]] and [[Settings-Reference]].
 - It never modifies your audio files unless you explicitly edit tags, and ratings and play counts live in the app's database, not in your files.
-- It can't pick your Bluetooth codec (LDAC, aptX, AAC): Android negotiates that at the OS level for every app. TempoBox outputs bit-perfect PCM so the system can use the best codec your headphones support.
+- It can't pick your Bluetooth codec (LDAC, aptX, AAC): Android negotiates that at the OS level for every app. TempoBox supplies PCM audio to Android's audio stack, which picks the best codec your headphones support.
