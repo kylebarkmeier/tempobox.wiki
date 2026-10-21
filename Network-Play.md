@@ -41,9 +41,13 @@ Tracks played from a server are streams, not library rows: they have no ratings,
 - **AirPlay**: there is no viable open-source AirPlay sender for Android.
 - **SMB/CIFS shares**: browsing raw file shares needs credentials and a heavier client; every mainstream NAS also speaks DLNA, which is what the Network screen uses. If your NAS has a media server option, turn it on.
 
+## The "Local network" permission (Android 17+)
+
+Android 17 asks apps for permission before they may talk to devices on your Wi-Fi. The Network screen and the output picker show an **Allow** button the first time; without the grant they stay disabled and explain why. If you granted the permission from system settings while TempoBox was running and it still reports Android is blocking the search, fully close and reopen the app: Android applies the grant to new app processes only.
+
 ## Troubleshooting
 
-- **No devices found**: confirm the phone and the device are on the same Wi-Fi network and not isolated from each other (guest networks and "AP/client isolation" router options block discovery). Close and reopen the picker or Network screen to search again. Some devices only respond while they are awake.
+- **No devices found**: confirm the phone and the device are on the same Wi-Fi network and not isolated from each other (guest networks and "AP/client isolation" router options block discovery). Close and reopen the picker or Network screen to search again. Some devices only respond while they are awake. On Android 17+, check the "Local network" permission (see above).
 - **A renderer appears but won't play a file**: almost always a format the renderer can't decode. Try an MP3 to confirm, then check the renderer's supported formats.
 - **Playback moved back to the phone by itself**: the renderer stopped answering (power, network, or the phone changed networks). Pick it again from the output picker once it is reachable.
 - **Server shows no music**: the server decides what it exposes; check its media library settings and that it has indexed your audio folders.
