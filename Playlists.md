@@ -24,6 +24,7 @@ A smart playlist stores a rule, not a track list, and always reflects the curren
 - Everything TempoBox creates or modifies is written as UTF-8 **`.m3u8`**, whatever it was imported as. An imported `.m3u` is upgraded to `.m3u8` the first time you change it; `.m3u` playlists you never touch are left as they are.
 - Playlists created in the app are written to a `Playlists/` folder inside your first library location, so other apps can see them and they survive uninstalling TempoBox.
 - Smart playlists are exported as a snapshot `.m3u8` (for car stereos and other players that can't evaluate rules) and the file is refreshed automatically as the library changes.
+- If a stored rule ever fails to load (for example after downgrading past a rule-format change), the playlist says so in its row and on its detail screen instead of showing up empty. The stored rule is kept as-is; recreating the playlist replaces it.
 - Paths inside a playlist file are written relative when the tracks live under the playlist's folder, so a copied `Music/` tree keeps its playlists working on a new phone.
 
 ## Deleting a playlist

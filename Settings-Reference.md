@@ -2,10 +2,12 @@
 
 Settings opens from the navigation drawer. Eight sections; defaults are given where a setting has one (pickers like library locations and theme colors have none).
 
+A setting whose feature can't work without a permission you haven't granted shows greyed out with the reason as its subtitle. Tapping the greyed row requests the permission (or opens the right system screen), and the row un-greys as soon as you return with the grant.
+
 ## Library
 
 - **Locations**: the folders TempoBox scans. "Add folder…" uses the system folder browser; "Add path manually…" takes a typed path (for SD cards or folders the picker can't express). Each location has a remove button.
-- **Rescan library**: scan all locations now; the row shows progress and the last scan's added/updated/removed counts.
+- **Rescan library**: scan all locations now; the row shows progress and the last scan's added/updated/removed counts, plus any unreadable files that were skipped and any locations that couldn't be read (see [[Troubleshooting]] for what those mean). Greyed out until TempoBox has permission to read your music; tapping it then requests the permission.
 - **Rescan on start & watch locations** (on): automatically pick up added, changed and deleted files.
 - **Grant All files access**: opens the system screen for the permission that tag editing and file deletion require. Shows "All files access: granted" once given.
 - **Reset library**: removes every track, rating and play count from the database. Files are not touched. Double confirmation.
@@ -31,7 +33,7 @@ Settings opens from the navigation drawer. Eight sections; defaults are given wh
 
 ## Bluetooth & buttons
 
-- **Start playback on connect** (off): resume automatically when a Bluetooth device or headset connects.
+- **Start playback on connect** (off): resume automatically when a Bluetooth device or headset connects. On Android 12+ this needs the Nearby devices (Bluetooth) permission; without it the row is greyed out and tapping it requests the permission. Button remapping and the volume gestures need no permission.
 - **Triple-tap volume up / Triple-tap volume down** (Nothing): screen-off gesture per direction. Options: Nothing, Next track, Previous track, Play / pause, Stop.
 - **Headset button remapping**: Play/pause, Next, Previous and Stop buttons each map to Default, Play / pause, Next track, Previous track, Stop, or Do nothing.
 

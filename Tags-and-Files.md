@@ -4,7 +4,7 @@
 
 TempoBox edits ID3 (MP3), Vorbis comment (FLAC/OGG) and MP4 (M4A) tags in place, in your files.
 
-**Before you start**: tag editing (and file deletion) needs **All files access**, granted from Settings > Library > "Grant All files access". Without it, edits fail with a per-file error pointing you there.
+**Before you start**: tag editing (and file deletion) needs **All files access**, granted from Settings > Library > "Grant All files access". While the grant is missing, the "Edit ID3 tags" and "Delete permanently" menu entries are greyed out with the reason, so you can't run into the failure by accident; grant the permission and they enable as soon as you return. Paths that bypass the menu (a swipe binding, a corner button) still report a per-file error pointing you at the grant.
 
 ### Single track
 
@@ -30,7 +30,7 @@ Note: ratings are not tag writes. They live in TempoBox's database, so rating ne
 Both live in the 3-dot menu (and can be bound to swipes); both show a confirmation first.
 
 - **Remove from library**: forgets the tracks (or playlist) in TempoBox's database. Files stay on disk. A later scan of the same folders brings them back.
-- **Delete permanently**: deletes the files from the device. Needs All files access. Per-file failures are reported.
+- **Delete permanently**: deletes the files from the device. Needs All files access; the menu entry is greyed out with the reason until that's granted. Per-file failures are reported, and a playlist whose `.m3u8` file can't be deleted says so instead of pretending the delete succeeded.
 
 There is also **Reset library** (Settings > Library, double-confirmed): it empties TempoBox's entire database, including ratings and play counts, and touches no files.
 
@@ -50,4 +50,4 @@ Artist cards can show a real artist photo instead of an album-art collage:
 2. Settings > UI > Artist images > "Discogs access token": paste it.
 3. Make sure "Prefer artist photos" is on (default).
 
-When no image is found (or the option is off), the card falls back to a collage of the artist's most played album covers. "Clear artist image cache" forces a re-fetch on the next browse. This is the app's only network feature; without a token it makes no network requests at all.
+When no image is found (or the option is off), the card falls back to a collage of the artist's most played album covers. Only genuine answers are cached (for 30 days): a failed lookup — wrong token, rate limit, Discogs down — is retried on the next browse instead of being remembered as "no image". "Clear artist image cache" forces a re-fetch on the next browse. This is the app's only network feature; without a token it makes no network requests at all.

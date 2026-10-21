@@ -2,9 +2,24 @@
 
 ## The scan finds nothing
 
-- Check Settings > Library > Locations actually lists your music folder. If the system folder picker couldn't express it (some SD card setups), use "Add path manually…" with the real path, e.g. `/storage/emulated/0/Music` or `/storage/XXXX-XXXX/Music`.
-- Make sure the "Music and audio" (or storage) permission was granted at first launch; re-grant it from Android's app settings if you denied it.
+- Check Settings > Library > Locations actually lists your music folder. If the system folder picker couldn't express it (some SD card setups), use "Add path manually…" with the real path, e.g. `/storage/emulated/0/Music` or `/storage/XXXX-XXXX/Music`. If a picked folder can't be turned into a path, TempoBox says so and points you at the manual dialog.
+- Make sure the "Music and audio" (or storage) permission was granted at first launch. If it's missing, the "Rescan library" row is greyed out; tapping it requests the permission.
 - Only supported extensions are picked up: `.mp3`, `.flac`, `.ogg`, `.oga`, `.opus`, `.m4a`, `.mp4`, `.alac`. WAV and other formats are ignored.
+
+## The scan line mentions skipped files or unreadable locations
+
+The "Last scan" line under Settings > Library > Rescan library reports two things besides the added/updated/removed counts:
+
+- **N unreadable file(s) skipped**: files whose tags couldn't be read (corrupt or truncated files, usually). They're left out of the library, but if a file was already in the library, its row — rating and play count included — is kept untouched.
+- **N location(s) unreadable — nothing was removed**: a whole configured location couldn't be read, typically an unmounted or ejected SD card or a revoked storage permission. TempoBox deliberately removes *nothing* from the library in that case: a folder it can't see is not the same as a folder that's empty, so your tracks, ratings and play counts under it survive until the location is readable again (or you remove it from Locations yourself).
+
+## A track fails with a playback error
+
+A file the decoder can't handle (corrupt data, an unsupported codec inside a supported container) shows a snackbar with the track and the player's error code, whatever screen you're on. Nothing is skipped or removed automatically; the same code is in the device log under `PlaybackService` if you want to dig.
+
+## Artist images stopped loading
+
+A failed Discogs lookup (expired or wrong token, rate limit, Discogs down) is never remembered: the next browse simply retries. Only genuine answers are cached, so if images are missing for a month, it's a real "Discogs has no image for this artist", not a stuck error. Check the token under Settings > UI > Artist images; "Clear artist image cache" forces a full re-fetch.
 
 ## ALAC files won't play
 
@@ -12,7 +27,7 @@ ALAC decodes through the device's own MediaCodec decoder, present on Android 12+
 
 ## Tag edits or file deletes fail
 
-Almost always the missing **All files access** grant: Settings > Library > "Grant All files access". Android requires this permission for modifying files in arbitrary folders on Android 11+. Failures are reported per file, and the rest of a bulk edit still applies.
+Almost always the missing **All files access** grant: Settings > Library > "Grant All files access". Android requires this permission for modifying files in arbitrary folders on Android 11+. While the grant is missing, the "Edit ID3 tags" and "Delete permanently" menu entries are greyed out with the reason instead of failing afterwards. Failures that still happen are reported per file, and the rest of a bulk edit still applies.
 
 Files on read-only storage or with permission quirks can still fail individually; the error names them.
 
