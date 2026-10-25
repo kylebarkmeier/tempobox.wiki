@@ -42,6 +42,7 @@ The queue is reachable from the navigation drawer, or by swiping up from expande
 - The queue has the same search and fast scrollbar as library lists.
 - The same track can sit in the queue more than once ("Allow duplicates", on by default; each copy is removable on its own).
 - **Delete permanently** on a track (from any menu) also removes every queued copy of it; a deleted file can't play. Remove-from-library keeps queue entries, since the file is still there.
+- Files deleted **outside the app** (file manager, PC over MTP) are dropped from the queue too, as soon as the folder watcher or the next scan notices they are gone. A restored queue also skips entries whose files vanished and resumes on the right track.
 
 ### Persistence
 

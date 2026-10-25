@@ -26,6 +26,7 @@ A smart playlist stores a rule, not a track list, and always reflects the curren
 - Smart playlists are exported as a snapshot `.m3u8` (for car stereos and other players that can't evaluate rules) and the file is refreshed automatically as the library changes.
 - If a stored rule ever fails to load (for example after downgrading past a rule-format change), the playlist says so in its row and on its detail screen instead of showing up empty. The stored rule is kept as-is; recreating the playlist replaces it.
 - Paths inside a playlist file are written relative when the tracks live under the playlist's folder, so a copied `Music/` tree keeps its playlists working on a new phone.
+- When a track is permanently deleted, in the app or outside it (noticed by the folder watcher or the next scan), every playlist `.m3u8` that listed it is rewritten without it. "Remove from library" leaves playlist files untouched.
 
 ## Deleting a playlist
 
