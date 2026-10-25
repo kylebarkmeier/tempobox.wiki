@@ -2,7 +2,7 @@
 
 ## Home screen widget
 
-Long-press your home screen > Widgets > TempoBox. The widget shows album art, artist and title, plus five controls: shuffle, previous, play/pause, next, repeat. The shuffle and repeat buttons show their active state (a tonal pill behind the icon). Tapping anywhere else on the widget opens the app. It is resizable and scales its art and controls to the size you give it; the default is 4x2 cells.
+Long-press your home screen > Widgets > TempoBox. The widget shows album art, artist and title, plus six controls: shuffle, previous, play/pause, next, repeat, and a mic that opens the voice-command dialog (see [[Voice-Commands]]). The shuffle and repeat buttons show their active state (a tonal pill behind the icon). Tapping anywhere else on the widget opens the app. It is resizable and scales its art and controls to the size you give it; the default is 4x2 cells.
 
 ## Bluetooth and headsets
 
