@@ -13,6 +13,7 @@ The full view shows:
 - **Track info lines** under the title: a configurable set of Artist, Album, Year, Genre, Format / sample rate, Bitrate, Rating, Play count (Settings > Now Playing). Defaults: artist, album, year.
 - Seek bar and transport controls: previous, play/pause, next, shuffle, repeat.
 - An **Audio output** button (speaker icon) in the toolbar.
+- A **3-dot menu** in the toolbar with the standard options for the playing track: add to queue, play next, go to artist/album, add to playlist, create auto playlist, edit ID3 tags, rate, remove from library, delete permanently. "Go to artist/album" collapses Now Playing and opens the detail view.
 
 ## Shuffle
 
@@ -32,6 +33,7 @@ The repeat button cycles off, repeat all, repeat one.
 
 The queue is reachable from the navigation drawer, or by swiping up from expanded Now Playing.
 
+- The list opens scrolled to the **playing track**, whatever the queue order. After turning shuffle off (which restores the original order and can move the current track to the middle of the list) the view still lands on it.
 - **Tap** a row to jump playback to it. The playing row carries an animated indicator.
 - **Swipe** a row (a deliberate half-width drag) to remove it.
 - **Play next** (from any 3-dot menu in the library or the queue) inserts after the current track; there is no drag-to-reorder.
@@ -39,6 +41,7 @@ The queue is reachable from the navigation drawer, or by swiping up from expande
 - **Multi-select** via the toggle button in the top bar or a long-press on a row: then remove the selected entries, save them to a playlist, edit their tags, or apply the other standard actions in bulk.
 - The queue has the same search and fast scrollbar as library lists.
 - The same track can sit in the queue more than once ("Allow duplicates", on by default; each copy is removable on its own).
+- **Delete permanently** on a track (from any menu) also removes every queued copy of it; a deleted file can't play. Remove-from-library keeps queue entries, since the file is still there.
 
 ### Persistence
 

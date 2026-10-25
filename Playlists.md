@@ -15,8 +15,8 @@ An ordered track list you manage by hand.
 A smart playlist stores a rule, not a track list, and always reflects the current library: rescans, tag edits and rating changes update it instantly. You can't hand-add tracks to one.
 
 - **Create**: "Create auto playlist" on any artist, album, genre or track seeds a rule from that item (swiping a genre seeds "Genre is X"); you can also bind it to a swipe direction. The rule builder then lets you grow the rule.
-- **Rule fields**: Album Artist, Artist, Genre (text; operators *is*, *is not*, *contains*, case-insensitive) and Year, Rating (numbers; *is*, *is not*, *<*, *>*).
-- **Combinations**: conditions combine with AND/OR groups, and groups nest, so "(Genre is Rock OR Genre is Metal) AND Year > 1990 AND Rating > 3" is expressible.
+- **Rule fields**: Title, Artist, Album Artist, Album, Genre (text; operators *is*, *is not*, *contains*, case-insensitive) and Year, Rating, Track number, Disc number (numbers; *is*, *is not*, *<*, *>*).
+- **Combinations**: conditions combine with AND or OR inside a group, and the builder's **Add group** button adds more groups, themselves combined with AND or OR. "(Genre is Rock OR Genre is Metal) AND Year > 1990 AND Rating > 3" is three groups combined with AND.
 - Tracks in a smart playlist are listed in album order (album artist, album, disc, track).
 
 ## Files on disk
