@@ -16,19 +16,19 @@ Tap any of these to open the listening dialog:
 Say one of:
 
 - "**play \<artist / album / playlist / genre / track\>**", "**put on \<something\>**": same matching as the assistant path below. If nothing matches, nothing plays and the toast says so.
-- "**shuffle \<something\>**": plays it with your configured shuffle flavor; "**shuffle everything**" / "**play my music**" take the whole library
+- "**shuffle \<something\>**": plays it with your configured shuffle flavor; "**shuffle everything**" / "**play my music**" take the whole library, and "**play something**" / "**play some music**" take it shuffled
 - "**add \<artist / album / song\> to the queue**", "**queue up \<something\>**": appends it to the play queue (duplicates follow your queue setting; the toast says how many were really added)
 - "**play \<something\> next**", "**queue \<something\> next**": inserts it right after the playing track
-- "**add \<something\> to playlist \<name\>**", "**add \<something\> to my \<name\> playlist**": adds the match to that playlist
+- "**add \<something\> to playlist \<name\>**", "**add \<something\> to my \<name\> playlist**", "**add \<something\> to my \<name\>**": adds the match to that playlist
 - "**add this to \<name\>**" (also "this song", "the current track"): adds the playing track to that playlist. Auto playlists refuse, since their rule picks the tracks; a network stream is refused too, since it is not a library track.
 
-A sentence whose object is only a pronoun or filler ("queue up", "play this next") is reported as not a command rather than guessed at.
+A sentence whose object is only a pronoun or filler ("queue up", "play this next", a cut-off "play my") is reported as not a command rather than guessed at. Names are matched ignoring punctuation, so "Mr Brightside" finds "Mr. Brightside" and "ACDC" finds "AC/DC".
 - "**pause**", "**stop**", "**resume**" (or a bare "play"), "**next**" / "skip", "**previous**" / "go back"
-- "**shuffle on**" / "**shuffle off**"
+- "**shuffle on**" / "**shuffle off**" (also "play shuffle", "put it on shuffle")
 - "**repeat off**" / "**repeat all**" / "**repeat one**" (also "repeat this song", "loop")
 - "**volume up**" / "**volume down**" (steps the renderer volume instead while you are casting to a network device)
 
-The first tap asks for the **Microphone** permission. Listening uses your device's own speech recognizer (the same one the keyboard mic uses); TempoBox itself sends nothing anywhere. If the dialog says it did not understand you, it shows exactly what it heard, so you can see whether the recognizer or the command was the problem. Commands that look something up report the real result afterwards: "Playing 12 tracks (artist: Lamb of God)", "Added 12 tracks to queue (artist: Lamb of God)", "Nothing in the library matched ...", "No playlist named ...".
+The first tap asks for the **Microphone** permission. Listening uses your device's own speech recognizer (the same one the keyboard mic uses); TempoBox itself sends nothing anywhere. If the dialog says it did not understand you, it shows exactly what it heard, so you can see whether the recognizer or the command was the problem. The dialog shows "Working…" while a command runs and then the real result for a moment before it closes: "Playing 12 tracks (artist: Lamb of God)", "Added 12 tracks to queue (artist: Lamb of God)", "Nothing in the library matched ...", "No playlist named ...", "Nothing to resume: the queue is empty".
 
 ## Assistant / Gemini setup
 
@@ -43,7 +43,7 @@ Then say, phone or car:
 - "Hey Google, **play \<artist\> on TempoBox**"
 - "play \<album\> on TempoBox" / "play \<playlist\> on TempoBox" / "play \<genre\> on TempoBox" / "play \<track\> on TempoBox"
 - "**shuffle** \<anything above\> on TempoBox": the word "shuffle" anywhere in the request turns on your configured shuffle flavor (anti-repeat by default; see [[Settings-Reference]]).
-- "play music on TempoBox" with no name: resumes your persisted queue, or shuffles the whole library if there is nothing to resume. A voice request always plays something.
+- "play music on TempoBox" / "play something on TempoBox" with no name: shuffles the whole library. A name that matches nothing resumes your persisted queue, or shuffles the whole library if there is nothing to resume. A voice request always plays something.
 
 Android Auto's own search screen (the magnifier on the car display) goes through the same matching.
 
@@ -74,7 +74,7 @@ The same tag shows the in-app mic: each utterance as the recognizer heard it, th
 
 ### The voice log
 
-Every voice request is also written to a file inside the app's private storage (outside Android's backup, since it holds what you said), so it is still there after logcat has moved on. One line per request: time, where it came from (`dialog`, `assistant-intent`, `session`, `auto-search`), what the recognizer heard and its other guesses, the command it parsed to (or `none`), and what actually happened. From a debug build:
+Every voice request is also written to a file inside the app's private storage (outside Android's backup, since it holds what you said), so it is still there after logcat has moved on. One line per request: time, where it came from (`dialog`, `assistant-intent`, `session:<package>` for any other controller including Android Auto's own voice requests, `auto-search`), what the recognizer heard and its other guesses, the command it parsed to (or `none`), and what actually happened. From a debug build:
 
 ```bash
 adb exec-out run-as com.tempobox.debug cat no_backup/voice/commands.log
