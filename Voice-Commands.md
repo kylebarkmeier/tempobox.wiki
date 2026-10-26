@@ -43,7 +43,7 @@ Then say, phone or car:
 - "Hey Google, **play \<artist\> on TempoBox**"
 - "play \<album\> on TempoBox" / "play \<playlist\> on TempoBox" / "play \<genre\> on TempoBox" / "play \<track\> on TempoBox"
 - "**shuffle** \<anything above\> on TempoBox": the word "shuffle" anywhere in the request turns on your configured shuffle flavor (anti-repeat by default; see [[Settings-Reference]]).
-- "play music on TempoBox" / "play something on TempoBox" with no name: shuffles the whole library. A name that matches nothing resumes your persisted queue, or shuffles the whole library if there is nothing to resume. A voice request always plays something.
+- "play music on TempoBox" / "play something on TempoBox" with no name: shuffles the whole library. A name that matches nothing plays what is already queued, else your persisted queue, else shuffles the whole library. A voice request always plays something.
 
 Android Auto's own search screen (the magnifier on the car display) goes through the same matching.
 
@@ -66,7 +66,7 @@ Connect the phone over USB and watch the app's log while you speak:
 adb logcat -s VoiceLog
 ```
 
-- **A line with `outcome="playing 12 tracks (artist: Allicorn)"` appears**: the request reached TempoBox and matched. If it matched the wrong thing, the resolver is at fault; please open an issue with the query and the log line.
+- **A line with `outcome="Playing 12 tracks (artist: Allicorn)"` appears**: the request reached TempoBox and matched. If it matched the wrong thing, the resolver is at fault; please open an issue with the query and the log line.
 - **A line with `no match; resumed the current queue`, `no match; resumed the saved queue` or `no match; shuffled the whole library` appears**: the request arrived but nothing in your library matched the recognized text. Try a simpler name, or check how Google transcribed you (the Assistant/Gemini overlay shows its transcription).
 - **No line at all**: Google never sent the request to TempoBox. That is the sideload limitation: Assistant/Gemini sometimes refuses to target apps it cannot verify on the Play Store, and the Gemini migration has made voice media control less reliable in general. Workarounds: use the in-app voice commands above (which do not depend on Google at all), use Android Auto's search screen (which does not depend on Assistant app targeting), or say the command while TempoBox is the most recent media app.
 
