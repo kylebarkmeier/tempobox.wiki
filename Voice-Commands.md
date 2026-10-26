@@ -15,9 +15,9 @@ Tap any of these to open the listening dialog:
 
 Say one of:
 
-- "**play \<artist / album / playlist / genre / track\>**", "**put on \<something\>**": same matching as the assistant path below. If nothing matches, nothing plays and the toast says so.
+- "**play \<artist / album / playlist / genre / track\>**", "**put on \<something\>**": same matching as the assistant path below. If nothing matches, nothing plays and the dialog says so.
 - "**shuffle \<something\>**": plays it with your configured shuffle flavor; "**shuffle everything**" / "**play my music**" take the whole library, and "**play something**" / "**play some music**" take it shuffled
-- "**add \<artist / album / song\> to the queue**", "**queue up \<something\>**": appends it to the play queue (duplicates follow your queue setting; the toast says how many were really added)
+- "**add \<artist / album / song\> to the queue**", "**queue up \<something\>**": appends it to the play queue (duplicates follow your queue setting; the dialog says how many were really added)
 - "**play \<something\> next**", "**queue \<something\> next**": inserts it right after the playing track
 - "**add \<something\> to playlist \<name\>**", "**add \<something\> to my \<name\> playlist**", "**add \<something\> to my \<name\>**": adds the match to that playlist
 - "**add this to \<name\>**" (also "this song", "the current track"): adds the playing track to that playlist. Auto playlists refuse, since their rule picks the tracks; a network stream is refused too, since it is not a library track.
