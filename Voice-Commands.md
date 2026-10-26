@@ -67,7 +67,7 @@ adb logcat -s VoiceLog
 ```
 
 - **A line with `outcome="playing 12 tracks (artist: Allicorn)"` appears**: the request reached TempoBox and matched. If it matched the wrong thing, the resolver is at fault; please open an issue with the query and the log line.
-- **A line with `no match; resumed the saved queue` or `no match; shuffled the whole library` appears**: the request arrived but nothing in your library matched the recognized text. Try a simpler name, or check how Google transcribed you (the Assistant/Gemini overlay shows its transcription).
+- **A line with `no match; resumed the current queue`, `no match; resumed the saved queue` or `no match; shuffled the whole library` appears**: the request arrived but nothing in your library matched the recognized text. Try a simpler name, or check how Google transcribed you (the Assistant/Gemini overlay shows its transcription).
 - **No line at all**: Google never sent the request to TempoBox. That is the sideload limitation: Assistant/Gemini sometimes refuses to target apps it cannot verify on the Play Store, and the Gemini migration has made voice media control less reliable in general. Workarounds: use the in-app voice commands above (which do not depend on Google at all), use Android Auto's search screen (which does not depend on Assistant app targeting), or say the command while TempoBox is the most recent media app.
 
 The same tag shows the in-app mic: each utterance as the recognizer heard it, the command it parsed to, and what happened.
