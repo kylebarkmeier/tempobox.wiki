@@ -4,7 +4,7 @@
 
 While a track is loaded, a mini player pill sits at the bottom of the screen. Tap it or drag it up to expand the full Now Playing view; drag down to collapse it back to the pill. The transition follows your finger.
 
-From the expanded view, swipe up again to reveal the **queue** over it; swipe down (or drag the queue list down past its top) to send it back. One continuous gesture can close the queue and keep pulling the sheet down to the pill. The toolbar also has a queue button. The back button closes the queue first, then collapses the sheet, then navigates.
+From the expanded view, swipe up again to reveal the **queue** over it; swipe down to send it back. If the queue list is scrolled down, a swipe down scrolls it back to the top and stops there, however hard you flick; a new swipe that starts at the top then closes the queue. That swipe can keep going in one motion, closing the queue and pulling the sheet down to the pill. The toolbar also has a queue button. The back button closes the queue first, then collapses the sheet, then navigates.
 
 The full view shows:
 
@@ -36,7 +36,8 @@ The queue is reachable from the navigation drawer, or by swiping up from expande
 - The list opens scrolled to the **playing track**, whatever the queue order. After turning shuffle off (which restores the original order and can move the current track to the middle of the list) the view still lands on it.
 - **Tap** a row to jump playback to it. The playing row carries an animated indicator.
 - **Swipe** a row (a deliberate half-width drag) to remove it.
-- **Play next** (from any 3-dot menu in the library or the queue) inserts after the current track; there is no drag-to-reorder.
+- **Drag to reorder**: hold the grip at the start of a row and drag it to a new spot. The queue changes once, when you let go. The grip is hidden while selecting several rows or searching.
+- **Play next** (from any 3-dot menu in the library or the queue) inserts after the current track.
 - **Clear** empties the queue (with a confirmation by default; Settings > Queue).
 - **Multi-select** via the toggle button in the top bar or a long-press on a row: then remove the selected entries, save them to a playlist, edit their tags, or apply the other standard actions in bulk.
 - The queue has the same search and fast scrollbar as library lists.

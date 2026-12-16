@@ -8,6 +8,7 @@ An ordered track list you manage by hand.
 
 - **Create / add**: use "Add to playlist" on any track, album, artist, genre or selection (3-dot menu, the default right-swipe, or a Now Playing corner button). Pick an existing playlist or type a new name.
 - **Order**: tracks keep the order they were added in (imported playlists keep their file order). Using the sort menu in the detail view only changes how the list is displayed, never what is saved.
+- **Reorder**: drag a row by the grip at its start. The new order is saved to the playlist and its `.m3u8` file when you let go. The grip shows while the detail view is sorted by "Playlist order" (ascending) with no search active.
 - **Import**: any `.m3u` / `.m3u8` file found in your library folders is imported automatically after a scan. Entries that don't match a library track are skipped. Old playlists with legacy encodings (Latin-1 `.m3u` from desktop players) are read correctly, and Windows-style backslash paths and relative paths are handled.
 
 ## Auto (smart) playlists

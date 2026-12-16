@@ -15,6 +15,7 @@ A setting whose feature can't work without a permission you haven't granted show
 ## UI
 
 - **Swipe left** (Add to queue) / **Swipe right** (Add to playlist): the action a swipe on a library row triggers. Options: Nothing, Add to queue, Add to playlist, Create auto playlist, Shuffle, Remove from library, Edit ID3 tags, Delete permanently.
+- **Row button** (Play): the button on artist, album, genre and playlist rows and cards. Play plays the item in order; Shuffle plays it shuffled with your default shuffle mode.
 - **Navigation drawer**: the four built-ins (Library, Now Playing, Queue, Settings) are fixed; "Add library shortcut…" pins any library tab to the drawer under a label you choose. Shortcuts can be removed.
 - **Prefer artist photos** (on): fetch artist images from discogs.com for the card view; falls back to an album-art collage.
 - **Discogs access token**: your personal token from discogs.com/settings/developers. Without one, no artist images are fetched.

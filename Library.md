@@ -37,6 +37,8 @@ Every library list and grid (and the play queue) shows a draggable scrollbar at 
 
 Each row has a 3-dot menu with the standard actions: play, shuffle, play next, add to queue, add to playlist, create auto playlist, go to artist, go to album, rate, edit tags, remove from library, delete permanently. The same actions are available everywhere an item appears, so a genre, an album and a single track all offer the same menu.
 
+Artist, album, genre and playlist rows and cards also have a play button. Settings > UI > Row button makes it shuffle instead.
+
 ## Swipe gestures
 
 Swiping a row left or right triggers a configurable action. Defaults: swipe left = **Add to queue**, swipe right = **Add to playlist**. You can bind either direction to: Nothing, Add to queue, Add to playlist, Create auto playlist, Shuffle, Remove from library, Edit ID3 tags, or Delete permanently (Settings > UI). Swipes require a deliberate drag, not a scroll flick, and the destructive ones always show a confirmation dialog first.
